@@ -3,7 +3,6 @@ import PropTypes from 'prop-types'
 import { humanizeString } from '@helpers'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { getUsers } from '@actions/userActions'
-import './userSelect.css'
 
 const UserSelect = ({ formik, field }) => {
   const [users, setUsers] = useState([])
@@ -25,21 +24,26 @@ const UserSelect = ({ formik, field }) => {
     formik.setFieldValue(field, value)
   }, [field, formik])
 
-  const hasError = formik.touched && formik.touched[field] && formik.errors && formik.errors[field]
+  const hasError = formik.touched?.[field] && formik.errors?.[field]
+  const baseSearchInputClasses =
+    'col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pr-8 pl-3 ' +
+    'text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 ' +
+    'focus:outline-2 focus:-outline-offset-2 focus:outline-sky-600 sm:text-sm/6 disabled:bg-gray-100'
+  const errorClasses = hasError ? 'outline-red-600 focus:outline-red-600' : ''
 
   return (
-    <div className="user-select-container">
-      <label htmlFor={field} className="user-select-label">
+    <div className="sm:col-span-4">
+      <label htmlFor={field} className="block text-sm/6 font-medium text-gray-900">
         {humanizeString(field)}
       </label>
-      <div className="user-select-wrapper">
+      <div className="mt-2 grid grid-cols-1">
         <select
           id={field}
           name={field}
           autoComplete={field}
           value={formik.values[field] || ''}
           disabled={loading}
-          className={`user-select ${hasError ? 'error' : ''}`}
+          className={`${baseSearchInputClasses} ${errorClasses}`}
           onChange={onChange}
           onBlur={formik.handleBlur}
         >
@@ -50,11 +54,9 @@ const UserSelect = ({ formik, field }) => {
             </option>
           ))}
         </select>
-        <ChevronDownIcon className="user-select-icon" />
+        <ChevronDownIcon className="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4" />
       </div>
-      {hasError ? (
-        <p className="user-select-error">{formik.errors[field]}</p>
-      ) : null}
+      {hasError ? <p className="mt-1 text-sm text-red-600">{formik.errors[field]}</p> : null}
     </div>
   )
 }
@@ -71,4 +73,3 @@ UserSelect.propTypes = {
 }
 
 export default UserSelect
-

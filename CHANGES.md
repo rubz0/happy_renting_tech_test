@@ -87,10 +87,7 @@ Frontend:
 4. **UX** :
    - Toast notifications plus détaillées avec contexte
    - Confirmation avant suppression avec preview des données
-   - Filtres supplémentaires (par user pour projects, par role pour users)
-5. **Accessibilité** : Ajouter les attributs ARIA manquants, améliorer la navigation au clavier
-6. **Performance** : Lazy loading des composants, code splitting plus granulaire
-7. **Documentation** : JSDoc pour les fonctions complexes, commentaires sur les patterns utilisés
+   - Filtres supplémentaires (par user pour projects, par role pour users, par project pour users)
 
 ## 🔍 Points forts de l'implémentation
 
@@ -100,4 +97,22 @@ Frontend:
 - **Code propre** : respect des conventions, pas de duplication
 - **UX soignée** : debounce, loading states, gestion d'erreurs
 - **Navigation intégrée** : lien dans la sidebar pour un accès facile
+
+## 🤖 Utilisation de l'IA dans le développement
+
+Ce projet a été développé en collaboration avec un assistant IA (Cursor AI) pour accélérer le développement tout en maintenant la qualité du code.
+
+### Rôle de l'IA
+- **Génération de la base du code** : Création de la structure initiale (migrations, modèles, controllers, composants React) en suivant les patterns existants du projet
+- **Écriture des tests RSpec** : Génération des tests unitaires pour le modèle `Project` et des tests d'intégration pour le controller API
+- **Rédaction de la documentation** : Création de `CHANGES.md` et mise à jour de `README.md` pour documenter les choix techniques
+
+### Apport du développeur
+- **Validation et revue** du code généré pour s'assurer de la cohérence avec l'existant
+- **Corrections et optimisations** : Résolution des erreurs de linting, simplification du code, amélioration de la structure
+- **Refactoring** : Simplification des fonctions complexes, amélioration de la lisibilité (classes CSS inline, extraction de fonctions)
+- **Tests et validation** : Lancement de l'application, vérification du fonctionnement end-to-end, correction des bugs découverts
+- **Intégration** : Ajout du lien dans la sidebar, configuration Git, finalisation du projet
+
+Cette approche a permis de gagner du temps sur les tâches répétitives (structure de fichiers, tests boilerplate) tout en gardant un contrôle total sur l'architecture et la qualité du code final.
 
