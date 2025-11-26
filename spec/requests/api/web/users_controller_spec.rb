@@ -12,6 +12,46 @@ module Api::Web
       it { expect(response.parsed_body.size).to eq(2) }
     end
 
+    describe 'GET #index with search parameter' do
+      let!(:user1) { create(:user, email: 'john.doe@example.com') }
+      let!(:user2) { create(:user, email: 'jane.smith@example.com') }
+      let!(:user3) { create(:user, email: 'bob.brown@test.com') }
+
+      context 'with matching email query' do
+        before { get('/api/web/users.json?q=john') }
+
+        it { expect(response).to have_http_status(:ok) }
+        it { expect(response.content_type).to include('application/json') }
+        it { expect(response.parsed_body.size).to eq(1) }
+        it { expect(response.parsed_body.first['email']).to eq('john.doe@example.com') }
+      end
+
+      context 'with partial email query' do
+        before { get('/api/web/users.json?q=example') }
+
+        it { expect(response).to have_http_status(:ok) }
+        it { expect(response.content_type).to include('application/json') }
+        it { expect(response.parsed_body.size).to eq(2) }
+        it { expect(response.parsed_body.map { |u| u['email'] }).to contain_exactly('john.doe@example.com', 'jane.smith@example.com') }
+      end
+
+      context 'with non-matching query' do
+        before { get('/api/web/users.json?q=xyz123') }
+
+        it { expect(response).to have_http_status(:ok) }
+        it { expect(response.content_type).to include('application/json') }
+        it { expect(response.parsed_body.size).to eq(0) }
+      end
+
+      context 'with empty query' do
+        before { get('/api/web/users.json?q=') }
+
+        it { expect(response).to have_http_status(:ok) }
+        it { expect(response.content_type).to include('application/json') }
+        it { expect(response.parsed_body.size).to eq(3) }
+      end
+    end
+
     describe "GET #show" do
       context 'with existing user' do
         let(:user) { create(:user) }

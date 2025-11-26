@@ -3,7 +3,9 @@ module Api
     class UsersController < ApplicationController
       before_action :get_user, only: [ :show, :update, :destroy ]
       def index
-        render json: User.all
+        users = User.all
+        users = users.where("email ILIKE ?", "%#{params[:q]}%") if params[:q].present?
+        render json: users
       end
 
       def show

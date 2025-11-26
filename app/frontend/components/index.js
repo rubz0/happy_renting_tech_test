@@ -6,7 +6,7 @@ import { Card } from './card'
 import { Button } from './button'
 import Drawer from './drawer'
 import { DescriptionList } from './descriptionList'
-import { Form, Input, Select } from './form'
+import { Form, Input, Select, Textarea } from './form'
 import Modal from './modal'
 
 export {
@@ -21,5 +21,6 @@ export {
   Form,
   Input,
   Select,
+  Textarea,
   Modal
 }

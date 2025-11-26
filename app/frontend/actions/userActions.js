@@ -4,8 +4,22 @@ import { headers } from './utils'
 
 const formatParams = data => ({ user: { ...data } })
 
-const getUsers = () => axios.get('/api/web/users.json', { headers } )
-  .then(({ data }) => data).catch(() => toast.error('Oops...'))
+const getUsers = (searchQuery = '') => {
+  // Handle React Router loader call (loader passes an object)
+  if (searchQuery && typeof searchQuery === 'object' && !Array.isArray(searchQuery)) {
+    // Called as loader, just fetch all users
+    return axios.get('/api/web/users.json', { headers })
+      .then(({ data }) => data).catch(() => toast.error('Oops...'))
+  }
+
+  // Handle direct call with search query (string)
+  const trimmedQuery = searchQuery && typeof searchQuery === 'string' ? searchQuery.trim() : ''
+  const url = trimmedQuery
+    ? `/api/web/users.json?q=${encodeURIComponent(trimmedQuery)}`
+    : '/api/web/users.json'
+  return axios.get(url, { headers })
+    .then(({ data }) => data).catch(() => toast.error('Oops...'))
+}
 
 const getUser = ({ params: { id } }) => axios.get(`/api/web/users/${id}.json`, { headers } )
   .then(({ data }) => data).catch(() => toast.error('Oops...'))
