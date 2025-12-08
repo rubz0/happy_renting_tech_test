@@ -128,7 +128,7 @@ GEM
     factory_bot_rails (6.5.1)
       factory_bot (~> 6.5)
       railties (>= 6.1.0)
-    faker (3.5.2)
+    faker (3.5.3)
       i18n (>= 1.8.11, < 2)
     ffi (1.17.2-aarch64-linux-gnu)
     ffi (1.17.2-aarch64-linux-musl)
@@ -455,7 +455,7 @@ DEPENDENCIES
   capybara
   debug
   factory_bot_rails (~> 6.5.0)
-  faker (~> 3.5.0)
+  faker (~> 3.5.3)
   foreman (~> 0.90.0)
   image_processing (~> 1.2)
   jbuilder
